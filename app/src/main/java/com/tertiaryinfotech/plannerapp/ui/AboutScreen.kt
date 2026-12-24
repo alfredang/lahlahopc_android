@@ -36,9 +36,9 @@ private const val DEVELOPER_URL = "https://www.tertiaryinfotech.com"
 /** House-style About screen: app card, developer card with link, and version row. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AboutScreen() {
+fun AboutScreen(onBack: (() -> Unit)? = null) {
     val uri = LocalUriHandler.current
-    Scaffold(topBar = { TopAppBar(title = { Text("About") }) }) { p ->
+    Scaffold(topBar = { TopAppBar(title = { Text("About") }, navigationIcon = { BackArrow(onBack) }) }) { p ->
         Column(
             Modifier.fillMaxSize().padding(p).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -48,12 +48,12 @@ fun AboutScreen() {
                     Modifier.fillMaxWidth().padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text("LahLah Plan", fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                    Text("LahLah OPC", fontWeight = FontWeight.Bold, fontSize = 20.sp)
                     Text(
-                        "An AI-assisted to-do and planner. Add tasks and appointments by typing " +
-                            "or by voice — native speech-to-text plus on-device intelligence sorts " +
-                            "them for you. Appointments appear in the built-in calendar, checked " +
-                            "items auto-archive, and everything stays private on your device.",
+                        "Run a One Person Company: a planner for your own to-dos and appointments, plus a " +
+                            "workforce of AI agents you define. Give each agent a role, instructions, a model " +
+                            "and tools, arrange them in an org chart, and hand the team work in Hub & Spoke, " +
+                            "Kanban or agent-to-agent mode.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 14.sp,
                     )
@@ -96,16 +96,23 @@ fun AboutScreen() {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Card {
-                Row(
+                Column(
                     Modifier.fillMaxWidth().padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text("On-device storage", fontWeight = FontWeight.Medium)
-                    Spacer(Modifier.weight(1f))
+                    Text("Stored on this phone", fontWeight = FontWeight.Medium)
                     Text(
-                        "Nothing leaves your phone",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontSize = 13.sp,
+                        "Your planner, team, run history and API keys are kept on this phone. " +
+                            "API keys are encrypted with the Android Keystore.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp,
+                    )
+                    Text("What agents send", fontWeight = FontWeight.Medium)
+                    Text(
+                        "When an agent runs, the task, its instructions and tool results go to the model " +
+                            "provider you chose (Claude, OpenAI, DeepSeek, GLM, Kimi or OpenRouter) with your " +
+                            "own API key, and to the connectors and webhooks you set up. Nothing is sent to " +
+                            "Tertiary Infotech.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp,
                     )
                 }
             }

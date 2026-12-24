@@ -31,20 +31,29 @@ import androidx.compose.ui.unit.sp
 
 private const val FEEDBACK_WHATSAPP = "6588666375"   // +65 8866 6375
 
-/** House-style feedback form: Title + Message → opens WhatsApp with the composed text. */
+/**
+ * House-style feedback form: Title + Message → opens WhatsApp with the composed text.
+ * `about` is filled in when the form is opened from an agent's answer ("Run <id>").
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FeedbackScreen() {
+fun FeedbackScreen(about: String = "", onBack: (() -> Unit)? = null) {
     val uri = LocalUriHandler.current
-    var title by remember { mutableStateOf("") }
-    var message by remember { mutableStateOf("") }
+    var title by remember(about) { mutableStateOf(if (about.isBlank()) "" else "Problem with an agent's answer") }
+    var message by remember(about) { mutableStateOf(if (about.isBlank()) "" else "$about\n\nWhat went wrong: ") }
 
-    Scaffold(topBar = { TopAppBar(title = { Text("Feedback") }) }) { p ->
+    Scaffold(topBar = { TopAppBar(title = { Text("Feedback") }, navigationIcon = { BackArrow(onBack) }) }) { p ->
         Column(
             Modifier.fillMaxSize().padding(p).verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text("We'd love your feedback", fontWeight = FontWeight.Bold, fontSize = 22.sp)
+            if (about.isNotBlank()) {
+                Text(
+                    "You are reporting a problem with an agent's answer. The reference below helps us find it. Add what went wrong; do not paste anything private.",
+                    fontSize = 14.sp,
+                )
+            }
             OutlinedTextField(
                 title, { title = it }, label = { Text("Title") },
                 singleLine = true, modifier = Modifier.fillMaxWidth(),

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Agents call the model provider, connectors and webhooks the user set up. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <!-- Voice capture: on-device speech-to-text via Android SpeechRecognizer. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
@@ -13,6 +16,8 @@
 
     <application
         android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"

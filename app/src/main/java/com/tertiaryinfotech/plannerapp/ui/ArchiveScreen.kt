@@ -34,13 +34,14 @@ import com.tertiaryinfotech.plannerapp.PlannerViewModel
 /** Completed items auto-archive here. Users can restore (uncheck) or delete them. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ArchiveScreen(viewModel: PlannerViewModel) {
+fun ArchiveScreen(viewModel: PlannerViewModel, onBack: (() -> Unit)? = null) {
     val archived by viewModel.archivedItems.collectAsState()
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("Archive") },
+                navigationIcon = { BackArrow(onBack) },
                 actions = {
                     if (archived.isNotEmpty()) {
                         TextButton(onClick = { viewModel.clearArchive() }) {

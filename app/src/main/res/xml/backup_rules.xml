@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Secrets are sealed with a key that never leaves this phone, so a backup of them is useless elsewhere. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="workforce_secrets.xml" />
+</full-backup-content>

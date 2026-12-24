@@ -1,6 +1,19 @@
 # Changelog
 
-All notable changes to the LahLah Plan (formerly Tertiary Planner) Android app.
+All notable changes to the LahLah OPC (formerly LahLah Plan and Tertiary Planner) Android app.
+
+## [4.0] — 2026-12-24 · versionCode 4
+
+### Changed
+- Tertiary Planner is now LahLah OPC (One Person Company), with a new org chart icon and ember colours
+- New Workforce tab: build a team of AI agents and people with an org chart
+- Give the team work in three ways: Hub & Spoke, a Kanban board, or agent to agent
+- Agents use your own API key with Claude, OpenAI, DeepSeek, GLM, Kimi or OpenRouter
+- Agents can use your planner, MCP connectors, skills, schedules and webhooks
+- Archive, Feedback and About are now under More
+
+### Play submission
+- 2026-12-24: production track, release 4.0 (4), status completed, with the new title, icon, feature graphic, six phone screenshots and listing text. Corporate account, through the Publisher API.
 
 ## [3.2] (versionCode 3) — 2026-12-24
 
@@ -11,7 +24,7 @@ All notable changes to the LahLah Plan (formerly Tertiary Planner) Android app.
 - Privacy and Terms links on the About page
 
 ### Play submission
-- Not submitted to Google Play yet; the store still has 1.0.
+- Never submitted to Google Play; 4.0 replaced 1.0 there.
 
 ## [1.0] (versionCode 1) — 2026-07-07
 

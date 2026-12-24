@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish a LahLah Plan Android release through the Google Play Developer API.
+"""Publish a LahLah OPC Android release through the Google Play Developer API.
 
 One edit: store listing text (store/listing.json, when present), icon + feature
 graphic + phone screenshots (store/), the signed AAB, and a track release

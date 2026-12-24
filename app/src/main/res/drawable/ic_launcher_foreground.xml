@@ -1,23 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- LahLah family icon: a white disc with an ember ring and a calendar, as on iPhone and Mac. -->
+<!-- LahLah OPC icon: a white disc with an ember ring and an org chart, as on iPhone, Mac and Windows. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Drawn on the iPhone icon's 1024 grid, scaled into the 72dp visible area. -->
+    <!-- Drawn on the shared icon's 1024 grid, scaled into the 72dp visible area: the ring's outer
+         edge is 27.4dp from the centre, inside the 33dp circle every launcher mask keeps. -->
     <group android:translateX="18" android:translateY="18" android:scaleX="0.0703125" android:scaleY="0.0703125">
         <path android:fillColor="#FFFFFF" android:pathData="M122,512 a390,390 0 1 0 780,0 a390,390 0 1 0 -780,0 z" />
         <path android:strokeColor="#E8743B" android:strokeWidth="52" android:pathData="M148,512 a364,364 0 1 0 728,0 a364,364 0 1 0 -728,0 z" />
-        <path android:fillColor="#E8743B" android:pathData="M302,442 v-50 a58,58 0 0 1 58,-58 h304 a58,58 0 0 1 58,58 v50 z" />
-        <path android:strokeColor="#1C1B19" android:strokeWidth="34" android:pathData="M360,334 h304 a58,58 0 0 1 58,58 v262 a58,58 0 0 1 -58,58 h-304 a58,58 0 0 1 -58,-58 v-262 a58,58 0 0 1 58,-58 z" />
-        <path android:strokeColor="#1C1B19" android:strokeWidth="34" android:pathData="M302,442 H722" />
-        <path android:strokeColor="#1C1B19" android:strokeWidth="40" android:strokeLineCap="round" android:pathData="M410,360 V288 M614,360 V288" />
-        <path android:fillColor="#1C1B19" android:pathData="M389,505 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
-        <path android:fillColor="#1C1B19" android:pathData="M495,505 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
-        <path android:fillColor="#1C1B19" android:pathData="M601,505 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
-        <path android:fillColor="#1C1B19" android:pathData="M389,599 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
-        <path android:fillColor="#E8743B" android:pathData="M495,599 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
-        <path android:fillColor="#1C1B19" android:pathData="M601,599 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
+        <path android:fillColor="#E8743B" android:pathData="M430,292 h164 a34,34 0 0 1 34,34 v68 a34,34 0 0 1 -34,34 h-164 a34,34 0 0 1 -34,-34 v-68 a34,34 0 0 1 34,-34 z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M488,338 a24,24 0 1 0 48,0 a24,24 0 1 0 -48,0 z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M486,370 h52 a18,18 0 0 1 0,36 h-52 a18,18 0 0 1 0,-36 z" />
+        <path android:fillColor="#1C1B19" android:pathData="M497,428 h30 v172 h-30 z" />
+        <path android:fillColor="#1C1B19" android:pathData="M317,489 h390 a14,14 0 0 1 14,14 v97 h-30 v-81 h-358 v81 h-30 v-97 a14,14 0 0 1 14,-14 z" />
+        <path android:fillColor="#1C1B19" android:pathData="M280,593 h76 a36,36 0 0 1 36,36 v46 a36,36 0 0 1 -36,36 h-76 a36,36 0 0 1 -36,-36 v-46 a36,36 0 0 1 36,-36 z" />
+        <path android:fillColor="#1C1B19" android:pathData="M474,593 h76 a36,36 0 0 1 36,36 v46 a36,36 0 0 1 -36,36 h-76 a36,36 0 0 1 -36,-36 v-46 a36,36 0 0 1 36,-36 z" />
+        <path android:fillColor="#1C1B19" android:pathData="M668,593 h76 a36,36 0 0 1 36,36 v46 a36,36 0 0 1 -36,36 h-76 a36,36 0 0 1 -36,-36 v-46 a36,36 0 0 1 36,-36 z" />
     </group>
 </vector>

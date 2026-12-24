@@ -22,8 +22,8 @@ android {
         applicationId = "com.tertiaryinfotech.tertiaryplannerapp"
         minSdk = 24
         targetSdk = 36
-        versionCode = 3
-        versionName = "3.2"
+        versionCode = 4
+        versionName = "4.0"
     }
 
     signingConfigs {
@@ -38,6 +38,17 @@ android {
     }
 
     buildTypes {
+        debug {
+            // -PqaMinify shrinks the debug build exactly as release is shrunk (R8 in release mode, same
+            // rules), so the shrunk app can be checked against local stubs over plain HTTP, which only
+            // the debug build's network security config allows.
+            if (project.hasProperty("qaMinify")) {
+                isDebuggable = false
+                isMinifyEnabled = true
+                isShrinkResources = true
+                proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            }
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -52,6 +63,8 @@ android {
     }
 
     compileOptions {
+        // java.time (schedules) on API 24 and 25.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -61,6 +74,12 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+    }
+    packaging {
+        resources {
+            // GraalVM native-image metadata shipped inside the Anthropic SDK (5 MB); Android never reads it.
+            excludes += "META-INF/native-image/**"
+        }
     }
 }
 
@@ -79,5 +98,14 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
+    implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.okhttp)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.anthropic.java)
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
     debugImplementation(libs.androidx.ui.tooling)
+    testImplementation(libs.junit)
+    testImplementation(libs.okhttp.mockwebserver)
+    testImplementation(libs.kotlinx.coroutines.test)
 }

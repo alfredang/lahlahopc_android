@@ -56,7 +56,7 @@ fun PlannerScreen(viewModel: PlannerViewModel) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("LahLah Plan") },
+                title = { Text("LahLah OPC") },
                 actions = {
                     IconButton(onClick = { showingAdd = true }) {
                         Icon(Icons.Filled.Add, contentDescription = "Add item")

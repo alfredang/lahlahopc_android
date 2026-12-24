@@ -21,6 +21,10 @@ interface PlannerDao {
     @Query("SELECT * FROM planner_items WHERE isArchived ORDER BY completedAt DESC")
     fun archivedItems(): Flow<List<PlannerItem>>
 
+    /** One-off read for the workforce planner tools. */
+    @Query("SELECT * FROM planner_items WHERE NOT isArchived ORDER BY date IS NULL, date ASC, createdAt DESC")
+    suspend fun activeItemsOnce(): List<PlannerItem>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(item: PlannerItem)
 

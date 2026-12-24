@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "LahLahPlan"
+rootProject.name = "LahLahOPC"
 include(":app")
