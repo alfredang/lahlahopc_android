@@ -1,4 +1,4 @@
-# Tertiary Planner — AI To-Do & Planner for Android
+# LahLah Plan — AI To-Do & Planner for Android
 
 <p><a href="https://play.google.com/store/apps/details?id=com.tertiaryinfotech.tertiaryplannerapp"><img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"></a></p>
 
@@ -8,19 +8,19 @@ scheduled appointment; *"Buy groceries"* becomes a to-do. Appointments appear in
 calendar and checked items auto-archive. Everything stays private on your device.
 
 This is the Android mirror of the
-[Tertiary Planner iOS app](https://apps.apple.com/app/tertiary-planner/id6785397240),
+[LahLah Plan iOS app](https://apps.apple.com/app/tertiary-planner/id6785397240),
 rebuilt natively with Jetpack Compose and Material 3.
 
 [![Get it on Google Play](https://img.shields.io/badge/Google%20Play-Get%20it%20now-34A853?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.tertiaryinfotech.tertiaryplannerapp)
 ![Target SDK](https://img.shields.io/badge/target%20SDK-36-3DDC84?logo=android&logoColor=white)
 
-**[Get Tertiary Planner on Google Play →](https://play.google.com/store/apps/details?id=com.tertiaryinfotech.tertiaryplannerapp)** · package `com.tertiaryinfotech.tertiaryplannerapp`
+**[Get LahLah Plan on Google Play →](https://play.google.com/store/apps/details?id=com.tertiaryinfotech.tertiaryplannerapp)** · package `com.tertiaryinfotech.tertiaryplannerapp`
 
 <p align="center">
-  <img src="store/screen-assistant.png" alt="Assistant chat" width="24%">
-  <img src="store/screen-planner.png" alt="Planner list" width="24%">
-  <img src="store/screen-calendar.png" alt="Calendar" width="24%">
-  <img src="store/screen-about.png" alt="About" width="24%">
+  <img src="store/screenshots/1-assistant.png" alt="Assistant chat" width="24%">
+  <img src="store/screenshots/2-plan.png" alt="Planner list" width="24%">
+  <img src="store/screenshots/3-calendar.png" alt="Calendar" width="24%">
+  <img src="store/screenshots/4-about.png" alt="About" width="24%">
 </p>
 
 ## Features
@@ -39,7 +39,7 @@ rebuilt natively with Jetpack Compose and Material 3.
 - 📥 **Auto-archive** — checking off an item moves it to the Archive automatically; uncheck
   to restore, or clear the archive in one tap.
 - 💬 **Feedback & About** — house-style tabs (WhatsApp feedback, developer info, version).
-- 🌙 **Dark mode** — full Material 3 theming with the brand indigo palette.
+- 🌙 **Dark mode** — full Material 3 theming with the LahLah ember palette.
 
 ## Tech Stack
 
@@ -103,6 +103,6 @@ phone screenshots captured from the emulator.
 
 ## Acknowledgements
 
-- Mirrors the [Tertiary Planner iOS app](https://apps.apple.com/app/tertiary-planner/id6785397240) feature-for-feature.
+- Mirrors the [LahLah Plan iOS app](https://apps.apple.com/app/tertiary-planner/id6785397240) feature-for-feature.
 - Built with [Jetpack Compose](https://developer.android.com/jetpack/compose) and
   [Material Design 3](https://m3.material.io/).

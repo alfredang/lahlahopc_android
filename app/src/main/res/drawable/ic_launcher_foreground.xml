@@ -1,50 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Mirrors the iOS app icon: a white rounded checklist card with two checked rows and one
-     pending row, on the indigo brand background (supplied by ic_launcher_background). -->
+<!-- LahLah family icon: a white disc with an ember ring and a calendar, as on iPhone and Mac. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-
-    <!-- White rounded card -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M33,30 h42 a8,8 0 0 1 8,8 v32 a8,8 0 0 1 -8,8 h-42 a8,8 0 0 1 -8,-8 v-32 a8,8 0 0 1 8,-8 z" />
-
-    <!-- Row 1: checked circle + line -->
-    <path
-        android:fillColor="#565AE6"
-        android:pathData="M39,40 m-4.5,0 a4.5,4.5 0 1 0 9,0 a4.5,4.5 0 1 0 -9,0" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="1.6"
-        android:strokeLineCap="round"
-        android:pathData="M36.6,40.1 L38.4,41.9 L41.6,38.2" />
-    <path
-        android:fillColor="#B0B3BC"
-        android:pathData="M48,38 h24 a2.2,2.2 0 0 1 0,4.4 h-24 a2.2,2.2 0 0 1 0,-4.4 z" />
-
-    <!-- Row 2: checked circle + line -->
-    <path
-        android:fillColor="#565AE6"
-        android:pathData="M39,54 m-4.5,0 a4.5,4.5 0 1 0 9,0 a4.5,4.5 0 1 0 -9,0" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="1.6"
-        android:strokeLineCap="round"
-        android:pathData="M36.6,54.1 L38.4,55.9 L41.6,52.2" />
-    <path
-        android:fillColor="#B0B3BC"
-        android:pathData="M48,52 h24 a2.2,2.2 0 0 1 0,4.4 h-24 a2.2,2.2 0 0 1 0,-4.4 z" />
-
-    <!-- Row 3: unchecked circle + lighter line -->
-    <path
-        android:fillColor="#C9CBD3"
-        android:pathData="M39,68 m-4.5,0 a4.5,4.5 0 1 0 9,0 a4.5,4.5 0 1 0 -9,0" />
-    <path
-        android:fillColor="#DDDEE4"
-        android:pathData="M48,66 h24 a2.2,2.2 0 0 1 0,4.4 h-24 a2.2,2.2 0 0 1 0,-4.4 z" />
+    <!-- Drawn on the iPhone icon's 1024 grid, scaled into the 72dp visible area. -->
+    <group android:translateX="18" android:translateY="18" android:scaleX="0.0703125" android:scaleY="0.0703125">
+        <path android:fillColor="#FFFFFF" android:pathData="M122,512 a390,390 0 1 0 780,0 a390,390 0 1 0 -780,0 z" />
+        <path android:strokeColor="#E8743B" android:strokeWidth="52" android:pathData="M148,512 a364,364 0 1 0 728,0 a364,364 0 1 0 -728,0 z" />
+        <path android:fillColor="#E8743B" android:pathData="M302,442 v-50 a58,58 0 0 1 58,-58 h304 a58,58 0 0 1 58,58 v50 z" />
+        <path android:strokeColor="#1C1B19" android:strokeWidth="34" android:pathData="M360,334 h304 a58,58 0 0 1 58,58 v262 a58,58 0 0 1 -58,58 h-304 a58,58 0 0 1 -58,-58 v-262 a58,58 0 0 1 58,-58 z" />
+        <path android:strokeColor="#1C1B19" android:strokeWidth="34" android:pathData="M302,442 H722" />
+        <path android:strokeColor="#1C1B19" android:strokeWidth="40" android:strokeLineCap="round" android:pathData="M410,360 V288 M614,360 V288" />
+        <path android:fillColor="#1C1B19" android:pathData="M389,505 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
+        <path android:fillColor="#1C1B19" android:pathData="M495,505 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
+        <path android:fillColor="#1C1B19" android:pathData="M601,505 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
+        <path android:fillColor="#1C1B19" android:pathData="M389,599 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
+        <path android:fillColor="#E8743B" android:pathData="M495,599 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
+        <path android:fillColor="#1C1B19" android:pathData="M601,599 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
+    </group>
 </vector>

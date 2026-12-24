@@ -33,7 +33,7 @@ fun RootScreen(viewModel: PlannerViewModel) {
     var tab by remember { mutableIntStateOf(0) }
     val tabs = listOf(
         Tab("Assistant", Icons.Filled.AutoAwesome),
-        Tab("Planner", Icons.Filled.Checklist),
+        Tab("Plan", Icons.Filled.Checklist),
         Tab("Calendar", Icons.Filled.CalendarMonth),
         Tab("Archive", Icons.Filled.Inventory2),
         Tab("Feedback", Icons.AutoMirrored.Filled.Chat),

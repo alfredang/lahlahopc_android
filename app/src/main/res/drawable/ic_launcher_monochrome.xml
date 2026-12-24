@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed icon: the same ring and calendar as outlines, since the system paints it one colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Drawn on the iPhone icon's 1024 grid, scaled into the 72dp visible area. -->
+    <group android:translateX="18" android:translateY="18" android:scaleX="0.0703125" android:scaleY="0.0703125">
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="52" android:pathData="M148,512 a364,364 0 1 0 728,0 a364,364 0 1 0 -728,0 z" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="34" android:pathData="M360,334 h304 a58,58 0 0 1 58,58 v262 a58,58 0 0 1 -58,58 h-304 a58,58 0 0 1 -58,-58 v-262 a58,58 0 0 1 58,-58 z" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="34" android:pathData="M302,442 H722" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="40" android:strokeLineCap="round" android:pathData="M410,360 V288 M614,360 V288" />
+        <path android:fillColor="#FFFFFF" android:pathData="M389,505 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M495,505 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M601,505 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M389,599 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M495,599 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M601,599 h34 a16,16 0 0 1 16,16 v26 a16,16 0 0 1 -16,16 h-34 a16,16 0 0 1 -16,-16 v-26 a16,16 0 0 1 16,-16 z" />
+    </group>
+</vector>

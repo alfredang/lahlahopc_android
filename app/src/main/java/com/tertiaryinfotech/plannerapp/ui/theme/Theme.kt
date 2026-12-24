@@ -7,44 +7,67 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-// Brand tokens mirrored from the iOS asset catalog (AccentColor / Background / Card).
-val BrandIndigo = Color(0xFF565AE6)
-val BrandIndigoDark = Color(0xFF7A7EF5)
-val BgLight = Color(0xFFF1F2F5)
-val BgDark = Color(0xFF16181C)
+// LahLah family tokens, matching the iPhone app's asset catalog (AccentColor / Background / Card).
+// Ember text on a light background uses the darker EmberInk so it stays readable.
+val EmberInk = Color(0xFFAE4914)
+val Ember = Color(0xFFE8743B)
+val BgLight = Color(0xFFF1F1F3)
+val BgDark = Color(0xFF141417)
 val CardLight = Color(0xFFFFFFFF)
-val CardDark = Color(0xFF26282E)
+val CardDark = Color(0xFF1F1F23)
+private val Ink = Color(0xFF0E0E11)
+private val InkDark = Color(0xFFF7F7F9)
 
 private val LightColors = lightColorScheme(
-    primary = BrandIndigo,
+    primary = EmberInk,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFE2E3FC),
-    onPrimaryContainer = Color(0xFF14166B),
-    secondary = Color(0xFF5C5D72),
+    primaryContainer = Color(0xFFFBE3D8),
+    onPrimaryContainer = Color(0xFF5A2408),
+    secondary = Color(0xFF45454D),
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFFFBE3D8),
+    onSecondaryContainer = Color(0xFF5A2408),
+    tertiary = Color(0xFF45454D),
     background = BgLight,
-    onBackground = Color(0xFF1B1B1F),
+    onBackground = Ink,
     surface = CardLight,
-    onSurface = Color(0xFF1B1B1F),
-    surfaceVariant = Color(0xFFE3E1EC),
-    onSurfaceVariant = Color(0xFF46464F),
-    surfaceContainer = Color(0xFFF6F6FA),
-    surfaceContainerLow = Color(0xFFFAFAFE),
+    onSurface = Ink,
+    surfaceTint = EmberInk,
+    surfaceVariant = Color(0xFFE8E8EC),
+    onSurfaceVariant = Color(0xFF45454D),
+    outline = Color(0xFF7A7A84),
+    outlineVariant = Color(0xFFD2D2DA),
+    surfaceContainerLowest = CardLight,
+    surfaceContainerLow = Color(0xFFFAFAFB),
+    surfaceContainer = Color(0xFFF7F7F9),
+    surfaceContainerHigh = CardLight,
+    surfaceContainerHighest = CardLight,
 )
 
 private val DarkColors = darkColorScheme(
-    primary = BrandIndigoDark,
-    onPrimary = Color(0xFF14166B),
-    primaryContainer = Color(0xFF3A3EC0),
-    onPrimaryContainer = Color(0xFFE2E3FC),
-    secondary = Color(0xFFC5C4DD),
+    primary = Ember,
+    onPrimary = BgDark,
+    primaryContainer = Color(0xFF4A2A1B),
+    onPrimaryContainer = Color(0xFFFFDCCB),
+    secondary = Color(0xFFC9C9D1),
+    onSecondary = BgDark,
+    secondaryContainer = Color(0xFF4A2A1B),
+    onSecondaryContainer = Color(0xFFFFDCCB),
+    tertiary = Color(0xFFC9C9D1),
     background = BgDark,
-    onBackground = Color(0xFFE4E1E6),
+    onBackground = InkDark,
     surface = CardDark,
-    onSurface = Color(0xFFE4E1E6),
-    surfaceVariant = Color(0xFF46464F),
-    onSurfaceVariant = Color(0xFFC7C5D0),
-    surfaceContainer = Color(0xFF1F2126),
-    surfaceContainerLow = Color(0xFF1B1D21),
+    onSurface = InkDark,
+    surfaceTint = Ember,
+    surfaceVariant = Color(0xFF2C2C33),
+    onSurfaceVariant = Color(0xFFC9C9D1),
+    outline = Color(0xFF8E8E99),
+    outlineVariant = Color(0xFF45454E),
+    surfaceContainerLowest = BgDark,
+    surfaceContainerLow = Color(0xFF1B1B20),
+    surfaceContainer = Color(0xFF1B1B20),
+    surfaceContainerHigh = Color(0xFF29292E),
+    surfaceContainerHighest = Color(0xFF29292E),
 )
 
 @Composable

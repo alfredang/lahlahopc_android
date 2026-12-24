@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PlannerApp"
+rootProject.name = "LahLahPlan"
 include(":app")

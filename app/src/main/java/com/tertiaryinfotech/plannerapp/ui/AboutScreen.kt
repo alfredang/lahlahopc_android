@@ -48,7 +48,7 @@ fun AboutScreen() {
                     Modifier.fillMaxWidth().padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text("Tertiary Planner", fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                    Text("LahLah Plan", fontWeight = FontWeight.Bold, fontSize = 20.sp)
                     Text(
                         "An AI-assisted to-do and planner. Add tasks and appointments by typing " +
                             "or by voice — native speech-to-text plus on-device intelligence sorts " +
@@ -77,6 +77,16 @@ fun AboutScreen() {
                         Icon(Icons.Filled.Language, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text("tertiaryinfotech.com", textDecoration = TextDecoration.Underline)
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                        Text(
+                            "Privacy", textDecoration = TextDecoration.Underline,
+                            modifier = Modifier.clickable { uri.openUri("$DEVELOPER_URL/privacy") },
+                        )
+                        Text(
+                            "Terms", textDecoration = TextDecoration.Underline,
+                            modifier = Modifier.clickable { uri.openUri("$DEVELOPER_URL/terms") },
+                        )
                     }
                 }
             }

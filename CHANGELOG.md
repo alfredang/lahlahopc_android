@@ -1,6 +1,17 @@
 # Changelog
 
-All notable changes to the Tertiary Planner Android app.
+All notable changes to the LahLah Plan (formerly Tertiary Planner) Android app.
+
+## [3.2] (versionCode 3) — 2026-12-24
+
+### Changed
+- Tertiary Planner is now LahLah Plan, with a new calendar icon in the LahLah family style
+- New ember colours in light and dark
+- Stronger text contrast, so lists, dates and notes are easier to read
+- Privacy and Terms links on the About page
+
+### Play submission
+- Not submitted to Google Play yet; the store still has 1.0.
 
 ## [1.0] (versionCode 1) — 2026-07-07
 
