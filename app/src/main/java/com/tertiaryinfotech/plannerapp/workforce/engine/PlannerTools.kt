@@ -17,6 +17,8 @@ object PlannerTools {
     private val SPOKEN = DateTimeFormatter.ofPattern("EEE d MMM yyyy 'at' HH:mm", Locale.ENGLISH)
     private val SPOKEN_DAY = DateTimeFormatter.ofPattern("EEE d MMM yyyy", Locale.ENGLISH)
 
+    const val MAX_PROJECT_NAME = 80
+
     class BadInput(message: String) : Exception(message)
 
     private fun local(millis: Long, zone: ZoneId) = LocalDateTime.ofInstant(Instant.ofEpochMilli(millis), zone)
@@ -29,18 +31,19 @@ object PlannerTools {
             val o = LinkedHashMap<String, JsonPrimitive>()
             o["title"] = JsonPrimitive(it.title)
             it.dateMillis?.let { d -> o["due"] = JsonPrimitive(STAMP.format(local(d, zone))) }
+            it.project?.let { p -> o["project"] = JsonPrimitive(p) }
             JsonObject(o)
         }
         val appointments = entries
             .filter { it.isAppointment && it.dateMillis != null && it.dateMillis >= now.toEpochMilli() - 3_600_000 && it.dateMillis <= until }
             .sortedBy { it.dateMillis }
             .map {
-                JsonObject(
-                    linkedMapOf(
-                        "title" to JsonPrimitive(it.title),
-                        "when" to JsonPrimitive(STAMP.format(local(it.dateMillis!!, zone))),
-                    ),
+                val o = linkedMapOf(
+                    "title" to JsonPrimitive(it.title),
+                    "when" to JsonPrimitive(STAMP.format(local(it.dateMillis!!, zone))),
                 )
+                it.project?.let { p -> o["project"] = JsonPrimitive(p) }
+                JsonObject(o)
             }
         return JsonObject(
             linkedMapOf("days" to JsonPrimitive(span), "todos" to JsonArray(todos), "appointments" to JsonArray(appointments)),
@@ -55,8 +58,15 @@ object PlannerTools {
         return null
     }
 
-    /** Checks the input and builds the entry plus the confirmation line. */
-    fun prepare(title: String, kind: String, date: String?, zone: ZoneId): Pair<PlanEntry, String> {
+    /**
+     * Checks the input and builds the entry plus the confirmation line.
+     * `project` is optional. It is matched against `projects` (the existing names) without regard
+     * to case; a name no project has yet means a new project, and the line says so.
+     */
+    fun prepare(
+        title: String, kind: String, date: String?, zone: ZoneId,
+        project: String? = null, projects: List<String> = emptyList(),
+    ): Pair<PlanEntry, String> {
         val name = title.trim()
         if (name.isEmpty()) throw BadInput("A title is needed.")
         val appointment = when (kind.trim().lowercase()) {
@@ -77,6 +87,11 @@ object PlannerTools {
             at != null -> "Added the to-do \"$name\", due ${SPOKEN_DAY.format(at)}."
             else -> "Added the to-do \"$name\"."
         }
-        return PlanEntry(name, appointment, millis) to line
+        val wanted = project?.trim()?.take(MAX_PROJECT_NAME)?.takeIf { it.isNotEmpty() }
+            ?: return PlanEntry(name, appointment, millis) to line
+        val existing = projects.firstOrNull { it.trim().equals(wanted, ignoreCase = true) }
+        val projectName = existing ?: wanted
+        return PlanEntry(name, appointment, millis, projectName) to
+            line + (if (existing != null) " Project: $projectName." else " New project: $projectName.")
     }
 }

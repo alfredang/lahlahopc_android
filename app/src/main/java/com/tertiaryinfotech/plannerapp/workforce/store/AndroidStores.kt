@@ -8,6 +8,7 @@ import android.util.Base64
 import com.tertiaryinfotech.plannerapp.data.PlannerDao
 import com.tertiaryinfotech.plannerapp.data.PlannerItem
 import com.tertiaryinfotech.plannerapp.data.PlannerKind
+import com.tertiaryinfotech.plannerapp.data.Project
 import com.tertiaryinfotech.plannerapp.workforce.engine.DeviceSettings
 import com.tertiaryinfotech.plannerapp.workforce.engine.PlanEntry
 import com.tertiaryinfotech.plannerapp.workforce.engine.PlannerPort
@@ -121,15 +122,24 @@ class PrefsDeviceSettings(context: Context) : DeviceSettings {
 
 /** The planner tools work on the same Room table as the planner screens. */
 class RoomPlannerPort(private val dao: PlannerDao) : PlannerPort {
-    override suspend fun active(): List<PlanEntry> =
-        dao.activeItemsOnce().map { PlanEntry(it.title, it.isAppointment, it.date) }
+    override suspend fun active(): List<PlanEntry> {
+        val names = dao.projectsOnce().associate { it.id to it.name }
+        return dao.activeItemsOnce().map { PlanEntry(it.title, it.isAppointment, it.date, it.projectId?.let(names::get)) }
+    }
+
+    override suspend fun projects(): List<String> = dao.projectsOnce().map { it.name }
 
     override suspend fun add(entry: PlanEntry) {
+        val projectId = entry.project?.trim()?.takeIf { it.isNotEmpty() }?.let { name ->
+            dao.projectsOnce().firstOrNull { it.name.trim().equals(name, ignoreCase = true) }?.id
+                ?: Project(name = name).also { dao.insertProject(it) }.id
+        }
         dao.insert(
             PlannerItem(
                 title = entry.title,
                 kindRaw = if (entry.isAppointment) PlannerKind.APPOINTMENT.raw else PlannerKind.TASK.raw,
                 date = entry.dateMillis,
+                projectId = projectId,
             ),
         )
     }

@@ -4,18 +4,19 @@
 
 LahLah OPC (OPC = One Person Company) is a planner plus a **workforce**: you define a team of
 AI agents and people, an org chart, and how the agents work together, and then you give them
-work. It was called LahLah Plan up to version 3.2; the planner is still here.
+work. It was called LahLah Plan up to version 3.2; the planner is still here, as the Tasks,
+Schedule and Projects tabs.
 
 ![Target SDK](https://img.shields.io/badge/target%20SDK-36-3DDC84?logo=android&logoColor=white)
 ![Min SDK](https://img.shields.io/badge/min%20SDK-24-3DDC84?logo=android&logoColor=white)
 
-Package `com.tertiaryinfotech.tertiaryplannerapp` · version 4.0 (versionCode 4)
+Package `com.tertiaryinfotech.tertiaryplannerapp` · version 4.0 (versionCode 5)
 
 The same app on other platforms:
 
 | Platform | Repository |
 |---|---|
-| iPhone, iPad and Mac | <https://github.com/alfredang/lahlahopc> |
+| iPhone, iPad and Mac | <https://github.com/alfredang/lahlahopc> ([download for Mac](https://github.com/alfredang/lahlahopc/releases/latest/download/LahLah-OPC.dmg)) |
 | Android (this one) | <https://github.com/alfredang/lahlahopc_android> |
 | Windows | <https://github.com/alfredang/lahlahopc_windows> ([download the installer](https://github.com/alfredang/lahlahopc_windows/releases/latest/download/LahLah-OPC-Setup.exe)) |
 
@@ -23,21 +24,42 @@ All of them follow one spec, [`docs/WORKFORCE-SPEC.md`](docs/WORKFORCE-SPEC.md),
 file exported from one imports into any other.
 
 <p align="center">
-  <img src="store/screenshots/1-team.png" alt="Team" width="16%">
-  <img src="store/screenshots/2-org-chart.png" alt="Org chart" width="16%">
-  <img src="store/screenshots/3-board.png" alt="Kanban board" width="16%">
-  <img src="store/screenshots/4-run.png" alt="A run with its hand-offs" width="16%">
-  <img src="store/screenshots/5-plan.png" alt="Planner" width="16%">
-  <img src="store/screenshots/6-about.png" alt="About" width="16%">
+  <img src="store/screenshots/1-home.png" alt="Home: key numbers and the organisation chart" width="16%">
+  <img src="store/screenshots/2-reminders-opportunities.png" alt="Home: key reminders and key opportunities" width="16%">
+  <img src="store/screenshots/3-projects.png" alt="Projects" width="16%">
+  <img src="store/screenshots/4-tasks.png" alt="Tasks" width="16%">
+  <img src="store/screenshots/5-board.png" alt="Kanban board" width="16%">
+  <img src="store/screenshots/6-run.png" alt="A run with its hand-offs" width="16%">
 </p>
 
+## Navigation
+
+Four bottom tabs, in this order: **Workforce** (the start tab), **Projects**, **Tasks** and
+**Schedule**. The Workforce tab has seven areas: Home, Work, Team, Runs, Connectors, Skills
+and Settings. The three-dot menu in its top bar opens Assistant, Archive, Feedback and About
+(Privacy and Terms are on About).
+
 ## Features
+
+### Home
+
+The first thing the app shows, top to bottom:
+
+- **Three numbers**: AI agents (agent members that are switched on), Projects, and Pending
+  tasks (to-dos that are not done and not archived). Tap one to open Team, the Projects tab
+  or the Tasks tab.
+- **Organisation chart**: the team as a tree by manager. Tap a member to edit it.
+- **Key reminders**: at most five lines, worked out on the phone with no model call: one
+  line for everything overdue, then today's appointments with their times, then the next
+  dated items in the coming seven days.
+- **Key opportunities**: the answer of the latest opportunity scan. "Ask <coordinator> to
+  scan" sends the coordinator a fixed task that starts with `Opportunity scan:` as a normal
+  run, with the same consent and the same errors as any other task.
 
 ### Workforce
 
 - **Team**: agents and people, each with a name, role and manager. Add, edit, duplicate,
   delete, and switch a member off without removing it.
-- **Org chart**: the team as a tree by manager. Tap a member to edit it.
 - **Agent editor**: instructions, model provider and model (with "Load models"), effort for
   Claude, tools (planner, team board, MCP connectors), skills, schedules and webhooks.
 - **Three ways to work**
@@ -64,15 +86,19 @@ ids; every other provider has no built-in list, so you type a model id or load t
 the provider. Keys are encrypted with the Android Keystore and never leave the phone except
 to that provider. The app asks for agreement before the first model call.
 
-### Planner
+### Tasks, Schedule and Projects
 
+- **Tasks**: to-dos first, then appointments, in one list; tap to edit.
+- **Schedule**: a month view with a dot on busy days and the day's appointments.
+- **Projects**: a project has a name, and a to-do or appointment belongs to at most one
+  project. The list shows each project's pending tasks and next date; open a project to add
+  and check off its items. Deleting a project keeps its items and takes them out of it.
 - **Assistant chat** and **voice capture**: say or type "Lunch with Sam tomorrow at 1pm" and
   it becomes an appointment; "Buy groceries" becomes a to-do. Dates and titles are worked
   out on the device.
-- **Plan**: to-dos and appointments in one list; tap to edit.
-- **Calendar**: a month view with a dot on busy days and the day's appointments.
 - **Archive**: checked items move here; uncheck to restore.
-- Agents with the planner tool can read these items and add new ones.
+- Agents with the planner tool can read these items, with the project each belongs to, and
+  add new ones, into a project when they name one.
 
 ## What runs in the background
 
@@ -92,9 +118,10 @@ Incoming webhooks never run on Android.
 ![Room](https://img.shields.io/badge/Room-SQLite-3DDC84?logo=android&logoColor=white)
 ![Gradle](https://img.shields.io/badge/Gradle-8.11-02303A?logo=gradle&logoColor=white)
 
-- **UI**: Jetpack Compose and Material 3, five bottom tabs (Assistant, Plan, Calendar,
-  Workforce, More).
-- **Planner data**: Room (SQLite).
+- **UI**: Jetpack Compose and Material 3, four bottom tabs (Workforce, Projects, Tasks,
+  Schedule).
+- **Planner data**: Room (SQLite), database version 2. Migration 1 to 2 adds the `projects`
+  table and `planner_items.projectId`, and keeps every existing item.
 - **Claude**: the official Anthropic Java SDK (`com.anthropic:anthropic-java`), with a
   manual tool loop on the Messages API.
 - **Other providers**: OpenAI-compatible chat completions over OkHttp.
@@ -110,8 +137,9 @@ Incoming webhooks never run on Android.
 ```
 app/src/main/java/com/tertiaryinfotech/plannerapp/
 ├── MainActivity.kt, PlannerViewModel.kt
-├── data/       PlannerItem, PlannerDatabase              the planner (Room)
+├── data/       PlannerItem (with Project), PlannerDatabase   the planner (Room)
 ├── logic/      SmartParser, IntentAssistant              on-device date and intent parsing
+│               HomeSummary                               key reminders, the opportunity scan, project rows
 ├── speech/     SpeechRecognizerManager
 ├── workforce/                                            no Android UI in here
 │   ├── model/     Team.kt       team file model, each type keeps unknown fields
@@ -123,11 +151,12 @@ app/src/main/java/com/tertiaryinfotech/plannerapp/
 │   │              Prompts.kt, PlannerTools.kt, Webhooks.kt, Ports.kt (stores)
 │   └── store/     AndroidStores.kt (Keystore secrets, settings, Room port),
 │                  Workforce.kt (the device's workforce and the WorkManager job)
-└── ui/         RootScreen, AssistantScreen, PlannerScreen, CalendarScreen, ArchiveScreen,
-                FeedbackScreen, AboutScreen, theme/
-                workforce/  WorkforceScreen, TeamScreen (team and org chart), MemberEditor,
-                            WorkScreen (modes and board), RunsScreen, ConnectorsSkills,
-                            SettingsScreen, WorkforceViewModel
+└── ui/         RootScreen (the four tabs), ProjectsScreen, PlannerScreen (Tasks),
+                CalendarScreen (Schedule), AssistantScreen, ArchiveScreen, FeedbackScreen,
+                AboutScreen, theme/
+                workforce/  WorkforceScreen, HomeScreen, TeamScreen (team and org chart),
+                            MemberEditor, WorkScreen (modes and board), RunsScreen,
+                            ConnectorsSkills, SettingsScreen, WorkforceViewModel
 ```
 
 ## Getting started

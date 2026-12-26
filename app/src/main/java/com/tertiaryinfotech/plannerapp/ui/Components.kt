@@ -56,6 +56,8 @@ fun ItemRow(
     item: PlannerItem,
     onToggle: () -> Unit,
     onEdit: (() -> Unit)? = null,
+    /** The name of the item's project, shown after the kind and date. */
+    project: String? = null,
 ) {
     Row(
         modifier = Modifier
@@ -93,6 +95,7 @@ fun ItemRow(
                     buildString {
                         append(item.kind.title)
                         item.date?.let { append("  •  ").append(formatRow(it, item.isAppointment)) }
+                        if (!project.isNullOrBlank()) append("  •  ").append(project)
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

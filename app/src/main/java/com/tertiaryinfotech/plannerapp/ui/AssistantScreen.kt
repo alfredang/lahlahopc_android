@@ -81,7 +81,7 @@ private val GREETING = ChatMessage(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AssistantScreen(viewModel: PlannerViewModel) {
+fun AssistantScreen(viewModel: PlannerViewModel, onBack: (() -> Unit)? = null) {
     val context = LocalContext.current
     val messages = remember { listOf(GREETING).toMutableStateList() }
     var input by remember { mutableStateOf("") }
@@ -128,7 +128,7 @@ fun AssistantScreen(viewModel: PlannerViewModel) {
         listState.animateScrollToItem((messages.size - 1).coerceAtLeast(0))
     }
 
-    Scaffold(topBar = { TopAppBar(title = { Text("Assistant") }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text("Assistant") }, navigationIcon = { BackArrow(onBack) }) }) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).imePadding()) {
             LazyColumn(
                 state = listState,

@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.tertiaryinfotech.plannerapp.logic.OpportunityScan
 import com.tertiaryinfotech.plannerapp.workforce.engine.RunRecord
 import com.tertiaryinfotech.plannerapp.workforce.engine.SecretStore
 import com.tertiaryinfotech.plannerapp.workforce.mcp.McpTool
@@ -205,6 +206,19 @@ class WorkforceViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         withConsent { runAgent(agent.id, task, "task") }
+    }
+
+    /**
+     * "Key opportunities" on the home page: the fixed scan task goes to the coordinator as a normal
+     * task run, with the same consent step and the same errors as any other task.
+     */
+    fun scanOpportunities() {
+        val coordinator = Org.coordinator(team.value)
+        if (coordinator == null) {
+            say("Add an agent to the team first.")
+            return
+        }
+        withConsent { runAgent(coordinator.id, OpportunityScan.TASK, "task") }
     }
 
     fun runAgent(memberId: String, input: String, origin: String) {

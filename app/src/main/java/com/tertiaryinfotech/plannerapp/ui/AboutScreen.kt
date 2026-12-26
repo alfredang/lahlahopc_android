@@ -50,7 +50,7 @@ fun AboutScreen(onBack: (() -> Unit)? = null) {
                 ) {
                     Text("LahLah OPC", fontWeight = FontWeight.Bold, fontSize = 20.sp)
                     Text(
-                        "Run a One Person Company: a planner for your own to-dos and appointments, plus a " +
+                        "Run a One Person Company: your to-dos, appointments and projects, plus a " +
                             "workforce of AI agents you define. Give each agent a role, instructions, a model " +
                             "and tools, arrange them in an org chart, and hand the team work in Hub & Spoke, " +
                             "Kanban or agent-to-agent mode.",

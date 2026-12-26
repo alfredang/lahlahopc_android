@@ -58,12 +58,16 @@ class MemoryDeviceSettings(
 }
 
 /** One planner entry as the planner tools see it. */
-data class PlanEntry(val title: String, val isAppointment: Boolean, val dateMillis: Long?)
+/** `project` is the name of the project the item belongs to, if any. */
+data class PlanEntry(val title: String, val isAppointment: Boolean, val dateMillis: Long?, val project: String? = null)
 
 /** The planner tools read and write the app's own planner through this. */
 interface PlannerPort {
     suspend fun active(): List<PlanEntry>
+    /** An entry with a `project` joins the project of that name; a name no project has yet creates one. */
     suspend fun add(entry: PlanEntry)
+    /** The names of the owner's projects. */
+    suspend fun projects(): List<String> = emptyList()
 }
 
 /** The team, held in memory and saved on every change. Updates are atomic. */

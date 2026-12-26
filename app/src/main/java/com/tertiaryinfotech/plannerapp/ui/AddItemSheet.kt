@@ -37,6 +37,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.tertiaryinfotech.plannerapp.data.PlannerItem
 import com.tertiaryinfotech.plannerapp.data.PlannerKind
+import com.tertiaryinfotech.plannerapp.data.Project
+import com.tertiaryinfotech.plannerapp.ui.workforce.ChoiceField
 import com.tertiaryinfotech.plannerapp.logic.ParsedEntry
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -46,13 +48,16 @@ import java.util.Locale
 /**
  * Manual add/edit form for a to-do or appointment — the Android counterpart of the iOS
  * `AddItemView`. Pass [itemToEdit] to edit in place, or [prefill] (from voice parsing) to
- * pre-populate a new entry.
+ * pre-populate a new entry. [projects] fills the Project picker; a new entry starts in
+ * [defaultProjectId] (the project it is being added from), if any.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddItemSheet(
     itemToEdit: PlannerItem? = null,
     prefill: ParsedEntry? = null,
+    projects: List<Project> = emptyList(),
+    defaultProjectId: String? = null,
     onSave: (PlannerItem) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -64,6 +69,10 @@ fun AddItemSheet(
     var kind by remember { mutableStateOf(initialKind) }
     var includeDate by remember { mutableStateOf(initialDate != null || initialKind == PlannerKind.APPOINTMENT) }
     var dateMillis by remember { mutableStateOf(initialDate ?: defaultDate()) }
+    // A project that no longer exists counts as no project.
+    var projectId by remember {
+        mutableStateOf((if (itemToEdit != null) itemToEdit.projectId else defaultProjectId)?.takeIf { id -> projects.any { it.id == id } })
+    }
     var showDatePicker by remember { mutableStateOf(false) }
     var showTimePicker by remember { mutableStateOf(false) }
 
@@ -120,6 +129,14 @@ fun AddItemSheet(
                 modifier = Modifier.fillMaxWidth(),
             )
 
+            ChoiceField(
+                label = "Project",
+                options = listOf<Project?>(null) + projects,
+                selected = projects.firstOrNull { it.id == projectId },
+                text = { it?.name ?: "No project" },
+                onSelect = { projectId = it?.id },
+            )
+
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Set date & time", Modifier.weight(1f))
                 Switch(checked = includeDate, onCheckedChange = { includeDate = it })
@@ -145,6 +162,7 @@ fun AddItemSheet(
                             notes = notes.trim(),
                             kindRaw = kind.raw,
                             date = if (includeDate) dateMillis else null,
+                            projectId = projectId,
                         )
                         onSave(item)
                     },

@@ -34,6 +34,7 @@ const val TEST_KEY = "sk-test-SECRET-do-not-leak-1234567890"
 class FakePlanner(val items: MutableList<PlanEntry> = ArrayList()) : PlannerPort {
     override suspend fun active(): List<PlanEntry> = items.toList()
     override suspend fun add(entry: PlanEntry) { items += entry }
+    override suspend fun projects(): List<String> = items.mapNotNull { it.project }.distinct()
 }
 
 /** Answers in the OpenAI chat-completions format, as the fake provider scripts them. */

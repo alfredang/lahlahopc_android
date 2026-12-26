@@ -39,13 +39,15 @@ import com.tertiaryinfotech.plannerapp.data.PlannerItem
 import com.tertiaryinfotech.plannerapp.data.PlannerKind
 
 /**
- * The main planner screen: every active (non-archived) to-do and appointment, grouped by
+ * The Tasks tab: every active (non-archived) to-do and appointment, grouped by
  * kind, with a manual add button and an "Add by Voice" action.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PlannerScreen(viewModel: PlannerViewModel) {
     val items by viewModel.activeItems.collectAsState()
+    val projects by viewModel.projects.collectAsState()
+    val projectNames = projects.associate { it.id to it.name }
     var showingAdd by remember { mutableStateOf(false) }
     var showingVoice by remember { mutableStateOf(false) }
     var editingItem by remember { mutableStateOf<PlannerItem?>(null) }
@@ -56,7 +58,7 @@ fun PlannerScreen(viewModel: PlannerViewModel) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("LahLah OPC") },
+                title = { Text("Tasks") },
                 actions = {
                     IconButton(onClick = { showingAdd = true }) {
                         Icon(Icons.Filled.Add, contentDescription = "Add item")
@@ -101,16 +103,17 @@ fun PlannerScreen(viewModel: PlannerViewModel) {
                 Modifier.fillMaxSize().padding(padding),
                 contentPadding = PaddingValues(bottom = 96.dp),
             ) {
-                if (appointments.isNotEmpty()) {
-                    item { SectionHeader("Appointments") }
-                    items(appointments, key = { it.id }) { item ->
-                        PlannerRow(item, viewModel) { editingItem = item }
-                    }
-                }
+                // To-dos first: this is the Tasks tab.
                 if (tasks.isNotEmpty()) {
                     item { SectionHeader("To-Do") }
                     items(tasks, key = { it.id }) { item ->
-                        PlannerRow(item, viewModel) { editingItem = item }
+                        PlannerRow(item, viewModel, projectNames[item.projectId]) { editingItem = item }
+                    }
+                }
+                if (appointments.isNotEmpty()) {
+                    item { SectionHeader("Appointments") }
+                    items(appointments, key = { it.id }) { item ->
+                        PlannerRow(item, viewModel, projectNames[item.projectId]) { editingItem = item }
                     }
                 }
             }
@@ -119,6 +122,7 @@ fun PlannerScreen(viewModel: PlannerViewModel) {
 
     if (showingAdd) {
         AddItemSheet(
+            projects = projects,
             onSave = { viewModel.add(it); showingAdd = false },
             onDismiss = { showingAdd = false },
         )
@@ -126,6 +130,7 @@ fun PlannerScreen(viewModel: PlannerViewModel) {
     editingItem?.let { item ->
         AddItemSheet(
             itemToEdit = item,
+            projects = projects,
             onSave = { viewModel.update(it); editingItem = null },
             onDismiss = { editingItem = null },
         )
@@ -148,15 +153,16 @@ fun SectionHeader(text: String) {
     )
 }
 
+/** The row the Tasks tab and a project's page share: check off, tap to edit, delete. */
 @Composable
-private fun PlannerRow(item: PlannerItem, viewModel: PlannerViewModel, onEdit: () -> Unit) {
+fun PlannerRow(item: PlannerItem, viewModel: PlannerViewModel, project: String? = null, onEdit: () -> Unit) {
     Box {
         androidx.compose.foundation.layout.Row(
             Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.weight(1f)) {
-                ItemRow(item, onToggle = { viewModel.toggleDone(item) }, onEdit = onEdit)
+                ItemRow(item, onToggle = { viewModel.toggleDone(item) }, onEdit = onEdit, project = project)
             }
             IconButton(onClick = { viewModel.delete(item) }) {
                 Icon(

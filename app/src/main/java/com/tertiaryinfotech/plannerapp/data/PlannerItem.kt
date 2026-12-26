@@ -32,12 +32,25 @@ data class PlannerItem(
     val isArchived: Boolean = false,
     val createdAt: Long = System.currentTimeMillis(),
     val completedAt: Long? = null,
+    /** The project this item belongs to, if any. Added in database version 2. */
+    val projectId: String? = null,
 ) {
     val kind: PlannerKind get() = PlannerKind.from(kindRaw)
     val isAppointment: Boolean get() = kind == PlannerKind.APPOINTMENT
+
+    /** A to-do that still has to be done: what the "Pending tasks" count means everywhere. */
+    val isPendingTask: Boolean get() = kind == PlannerKind.TASK && !isDone && !isArchived
 
     /** Toggle completion. Checking auto-archives (per app spec); unchecking restores. */
     fun toggledDone(): PlannerItem =
         if (!isDone) copy(isDone = true, completedAt = System.currentTimeMillis(), isArchived = true)
         else copy(isDone = false, completedAt = null, isArchived = false)
 }
+
+/** A named group of to-dos and appointments. An item belongs to at most one project. */
+@Entity(tableName = "projects")
+data class Project(
+    @PrimaryKey val id: String = UUID.randomUUID().toString(),
+    val name: String = "",
+    val createdAt: Long = System.currentTimeMillis(),
+)

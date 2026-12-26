@@ -22,6 +22,7 @@ import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -440,6 +441,37 @@ class EngineTest {
         // 13:00 Singapore time on 25 December
         assertEquals(java.time.Instant.parse("2026-12-25T05:00:00Z").toEpochMilli(), h.planner.items[1].dateMillis)
         assertNull(h.planner.items[2].dateMillis)
+    }
+
+    @Test fun plannerToolsCarryTheProject() = runBlocking {
+        val h = Harness(server, hub)
+        h.planner.items += PlanEntry("Send the quote", false, null, "Acme launch")
+        h.planner.items += PlanEntry("Kick-off call", true, java.time.Instant.parse("2026-12-25T02:00:00Z").toEpochMilli(), "Acme launch")
+        h.planner.items += PlanEntry("Buy milk", false, null)
+        server.enqueue(OpenAiScript.toolCall("planner_list", "{}"))
+        server.enqueue(OpenAiScript.toolCall("planner_add", """{"title":"Book the venue","kind":"task","project":" acme LAUNCH "}""", id = "c2"))
+        server.enqueue(OpenAiScript.toolCall("planner_add", """{"title":"Draft the deck","kind":"task","project":"Investor day"}""", id = "c3"))
+        server.enqueue(OpenAiScript.toolCall("planner_add", """{"title":"Call the bank","kind":"task","project":"  "}""", id = "c4"))
+        server.enqueue(OpenAiScript.text("Planned."))
+
+        val run = h.engine.run(nova.id, "Plan my week", "task")
+
+        assertEquals(RunRecord.SUCCEEDED, run.status)
+        val first = server.takeRequest().json()
+        // The schema offers `project` and still requires only title and kind.
+        val add = first["tools"]!!.jsonArray.map { it.jsonObject["function"]!!.jsonObject }.first { it.text("name") == "planner_add" }
+        val schema = add["parameters"]!!.jsonObject
+        assertTrue(schema["properties"]!!.jsonObject.containsKey("project"))
+        assertEquals("""["title","kind"]""", schema["required"].toString())
+        assertEquals(
+            """{"days":7,"todos":[{"title":"Send the quote","project":"Acme launch"},{"title":"Buy milk"}],""" +
+                """"appointments":[{"title":"Kick-off call","when":"2026-12-25 10:00","project":"Acme launch"}]}""",
+            server.takeRequest().json().messages().last().text("content"),
+        )
+        assertEquals("Added the to-do \"Book the venue\". Project: Acme launch.", server.takeRequest().json().messages().last().text("content"))
+        assertEquals("Added the to-do \"Draft the deck\". New project: Investor day.", server.takeRequest().json().messages().last().text("content"))
+        assertEquals("Added the to-do \"Call the bank\".", server.takeRequest().json().messages().last().text("content"))
+        assertEquals(listOf("Acme launch", "Investor day", null), h.planner.items.takeLast(3).map { it.project })
     }
 
     @Test fun schedulesFireOnceAndSetLastRunBeforeTheRun() = runBlocking {

@@ -171,9 +171,12 @@ private fun build(team: Team, member: Member, depth: Int, seen: MutableSet<Strin
     return node
 }
 
-/** Org chart: the tree by manager with the roots at the top. Tap a node to edit it. */
+/**
+ * Org chart: the tree by manager with the roots at the top. Tap a node to edit it.
+ * It scrolls sideways when the team is wider than the screen; the page it sits on scrolls down.
+ */
 @Composable
-fun OrgChartSection(team: Team, onEdit: (String) -> Unit) {
+fun OrgChart(team: Team, onEdit: (String) -> Unit) {
     val all = ArrayList<Node>()
     val seen = HashSet<String>()
     val roots = Org.roots(team).map { build(team, it, 0, seen, all) }
@@ -184,13 +187,8 @@ fun OrgChartSection(team: Team, onEdit: (String) -> Unit) {
     val height = depth * NODE_H + (depth - 1) * GAP_Y
     val line = MaterialTheme.colorScheme.outline
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        Text(
-            "Tap a member to edit them. \"Reports to\" in the editor moves them in the chart.",
-            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp),
-        )
-        Box(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(20.dp), contentAlignment = Alignment.TopCenter) {
+    Column(Modifier.fillMaxWidth()) {
+        Box(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 4.dp), contentAlignment = Alignment.TopCenter) {
             Box(Modifier.size(width.dp, height.dp)) {
                 Canvas(Modifier.fillMaxSize()) {
                     val stroke = 2.dp.toPx()

@@ -54,6 +54,7 @@ import java.util.Locale
 @Composable
 fun CalendarScreen(viewModel: PlannerViewModel) {
     val items by viewModel.activeItems.collectAsState()
+    val projects by viewModel.projects.collectAsState()
     val appointments = items.filter { it.isAppointment && it.date != null }
 
     var selectedDay by remember { mutableLongStateOf(startOfDay(System.currentTimeMillis())) }
@@ -70,7 +71,7 @@ fun CalendarScreen(viewModel: PlannerViewModel) {
         .sortedBy { it.date }
         .take(5)
 
-    Scaffold(topBar = { TopAppBar(title = { Text("Calendar") }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text("Schedule") }) }) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding)) {
             item {
                 MonthGrid(
@@ -113,6 +114,7 @@ fun CalendarScreen(viewModel: PlannerViewModel) {
     editingItem?.let { item ->
         AddItemSheet(
             itemToEdit = item,
+            projects = projects,
             onSave = { viewModel.update(it); editingItem = null },
             onDismiss = { editingItem = null },
         )

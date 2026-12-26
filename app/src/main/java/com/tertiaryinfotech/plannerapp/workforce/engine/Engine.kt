@@ -190,6 +190,7 @@ class Engine(
             out += BoundTool(PLANNER_ADD) { input ->
                 val (entry, line) = PlannerTools.prepare(
                     input.strOrNull("title").orEmpty(), input.strOrNull("kind").orEmpty(), input.strOrNull("date"), zone(),
+                    input.strOrNull("project"), planner.projects(),
                 )
                 planner.add(entry)
                 Outcome(line)
@@ -405,13 +406,13 @@ class Engine(
         )
         val PLANNER_LIST = ToolSpec(
             "planner_list",
-            "List the owner's open to-dos and the appointments in the next `days` days (default 7, at most 60).",
+            "List the owner's open to-dos and the appointments in the next `days` days (default 7, at most 60). An item that belongs to a project has its name in `project`.",
             schema("""{"type":"object","properties":{"days":{"type":"integer"}}}"""),
         )
         val PLANNER_ADD = ToolSpec(
             "planner_add",
-            "Add a to-do or an appointment to the owner's planner. `date` is yyyy-MM-dd or yyyy-MM-dd HH:mm in local time; an appointment needs one.",
-            schema("""{"type":"object","properties":{"title":{"type":"string"},"kind":{"type":"string","enum":["task","appointment"]},"date":{"type":"string"}},"required":["title","kind"]}"""),
+            "Add a to-do or an appointment to the owner's planner. `date` is yyyy-MM-dd or yyyy-MM-dd HH:mm in local time; an appointment needs one. `project` is optional: the name of the project the item belongs to; a name no project has yet creates the project.",
+            schema("""{"type":"object","properties":{"title":{"type":"string"},"kind":{"type":"string","enum":["task","appointment"]},"date":{"type":"string"},"project":{"type":"string"}},"required":["title","kind"]}"""),
         )
     }
 }
