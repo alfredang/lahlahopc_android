@@ -16,9 +16,9 @@ The same app on other platforms:
 
 | Platform | Repository |
 |---|---|
-| iPhone, iPad and Mac | <https://github.com/alfredang/lahlahopc> ([download for Mac](https://github.com/alfredang/lahlahopc/releases/latest/download/LahLah-OPC.dmg)) |
+| iPhone and iPad | <https://github.com/alfredang/tialahlahopc> |
 | Android (this one) | <https://github.com/alfredang/lahlahopc_android> |
-| Windows | <https://github.com/alfredang/lahlahopc_windows> ([download the installer](https://github.com/alfredang/lahlahopc_windows/releases/latest/download/LahLah-OPC-Setup.exe)) |
+| Windows and Mac | <https://github.com/alfredang/lahlahopc> ([Windows installer](https://github.com/alfredang/lahlahopc/releases/latest/download/LahLah-OPC-Setup.exe), [Mac DMG](https://github.com/alfredang/lahlahopc/releases/latest/download/LahLah-OPC.dmg)) |
 
 All of them follow one spec, [`docs/WORKFORCE-SPEC.md`](docs/WORKFORCE-SPEC.md), so a team
 file exported from one imports into any other.
